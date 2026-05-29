@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="horizontal"
+    android:background="@drawable/bg"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="12dp"
+    android:gravity="center"
+    tools:context=".MainActivity">
+
+    <!-- Bagian kiri: kamera besar -->
+    <FrameLayout
+        android:id="@+id/cameraContainer"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/previewView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:keepScreenOn="true"
+            android:adjustViewBounds="true"
+            android:scaleType="fitCenter" />
+
+        <!-- FILTER OVERLAY -->
+        <ImageView
+            android:id="@+id/filterOverlay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+        <!-- BAR FILTER DI BAWAH TENGAH -->
+        <LinearLayout
+            android:id="@+id/filterBar"
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center"
+            android:padding="8dp"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/filterBtn1"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_margin="20dp"
+                android:src="@drawable/filter_1"
+                android:scaleType="centerCrop" />
+
+            <ImageView
+                android:id="@+id/filterBtn2"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_margin="20dp"
+                android:src="@drawable/filter_2"
+                android:scaleType="centerCrop" />
+
+            <ImageView
+                android:id="@+id/filterBtn3"
+                android:layout_width="125dp"
+                android:layout_height="125dp"
+                android:layout_margin="20dp"
+                android:src="@drawable/filter_3"
+                android:scaleType="centerCrop" />
+
+            <ImageView
+                android:id="@+id/filterBtn4"
+                android:layout_width="125dp"
+                android:layout_height="125dp"
+                android:layout_margin="20dp"
+                android:src="@drawable/filter_4"
+                android:scaleType="centerCrop" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Bagian kanan: hasil foto + tombol -->
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal">
+
+        <!-- 4 thumbnail hasil foto -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:layout_marginTop="80dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layout_marginBottom="8dp">
+
+                <ImageView
+                    android:id="@+id/thumb1"
+                    android:layout_width="230dp"
+                    android:layout_height="230dp"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/frame1"
+                    android:scaleType="centerCrop" />
+
+                <ImageView
+                    android:id="@+id/thumb2"
+                    android:layout_width="230dp"
+                    android:layout_height="230dp"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/frame1"
+                    android:scaleType="centerCrop" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <ImageView
+                    android:id="@+id/thumb3"
+                    android:layout_width="230dp"
+                    android:layout_height="230dp"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/frame1"
+                    android:scaleType="centerCrop" />
+
+                <ImageView
+                    android:id="@+id/thumb4"
+                    android:layout_width="230dp"
+                    android:layout_height="230dp"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/frame1"
+                    android:scaleType="centerCrop" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Tombol di bawah -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp">
+
+                <Button
+                    android:id="@+id/btnStart"
+                    android:text="START"
+                    android:layout_margin="3dp"
+                    android:backgroundTint="#2ECC71"
+                    android:textColor="#FFFFFF"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <Button
+                    android:id="@+id/btnRetake"
+                    android:text="RETAKE"
+                    android:layout_margin="3dp"
+                    android:backgroundTint="#2ECC71"
+                    android:textColor="#FFFFFF"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <Button
+                    android:id="@+id/btnCapture"
+                    android:layout_margin="3dp"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:background="@drawable/icon_cam"/>
+
+                <Button
+                    android:id="@+id/btnSave"
+                    android:text="SAVE"
+                    android:layout_margin="3dp"
+                    android:backgroundTint="#2ECC71"
+                    android:textColor="#FFFFFF"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <Button
+                    android:id="@+id/btnPrint"
+                    android:text="PRINT"
+                    android:layout_margin="3dp"
+                    android:backgroundTint="#2ECC71"
+                    android:textColor="#FFFFFF"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <Button
+                    android:id="@+id/btnShare"
+                    android:text="SHARE"
+                    android:layout_margin="3dp"
+                    android:backgroundTint="#2ECC71"
+                    android:textColor="#FFFFFF"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+</LinearLayout>
